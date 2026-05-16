@@ -159,45 +159,4 @@ app/
   globals.css               — Tailwind v4 theme with brand color tokens
 ```
 
----
 
-## Environment Variables
-
-```bash
-ELEVENLABS_API_KEY=           # ElevenLabs API key
-TWILIO_ACCOUNT_SID=           # Twilio Account SID
-TWILIO_AUTH_TOKEN=            # Twilio Auth Token
-TWILIO_PHONE_NUMBER=          # Twilio number used as caller ID (FROM)
-NEXT_PUBLIC_BASE_URL=         # Public URL for Twilio to fetch audio (use ngrok locally)
-
-STAFF_PHONE_CHEF_MARTINEZ=
-STAFF_PHONE_MARIA_L=
-STAFF_PHONE_JAMES_W=
-STAFF_PHONE_CARLOS_R=
-STAFF_PHONE_PRIYA_S=
-STAFF_PHONE_DANIEL_K=
-STAFF_PHONE_LENA_T=
-```
-
----
-
-## Running Locally
-
-```bash
-npm install
-npx next dev -p 3004
-```
-
-For Twilio audio delivery in local dev, run [ngrok](https://ngrok.com) and set `NEXT_PUBLIC_BASE_URL` to the ngrok HTTPS URL. Without it, the localhost fallback uses Twilio's built-in neural TTS instead of ElevenLabs audio.
-
-```bash
-npx ngrok http 3004
-```
-
-## Deploying to Vercel
-
-```bash
-vercel
-```
-
-Set all environment variables in the Vercel project dashboard. Set `NEXT_PUBLIC_BASE_URL` to your Vercel deployment URL so Twilio fetches ElevenLabs audio in production.
